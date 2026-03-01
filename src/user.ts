@@ -1,7 +1,13 @@
-export type User = { id: string; email?: string };
-
-// Intentionally buggy function (for our auto-fix demo)
 export function getEmailDomain(user: User): string {
-  // BUG: user.email can be undefined -> TypeError when calling split
-  return user.email!.split("@")[1];
+  if (!user.email) {
+  return "unknown";
+}
+
+  const parts = user.email.split("@");
+
+  if (parts.length < 2) {
+    throw new Error("Invalid email format");
+  }
+
+  return parts[1];
 }
